@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment Failed - The Pet Lounge{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <div class="error-icon mb-4">
+                        <i class="fas fa-times-circle text-danger" style="font-size: 64px;"></i>
+                    </div>
+                    <h2 class="mb-4">Payment Failed</h2>
+                    <p class="lead mb-4">We're sorry, but your payment could not be processed. Please try again.</p>
+                    
+                    <div class="mt-4">
+                        <a href="{% url 'home' %}" class="btn btn-primary">Return to Home</a>
+                        <a href="javascript:history.back()" class="btn btn-outline-primary ml-2">Try Again</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

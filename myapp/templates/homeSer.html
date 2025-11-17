@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home Services - Pet Care{% endblock %}
+
+{% block content %}
+<style>
+    .booking-section {
+        background-color: #b2d8d8;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    .booking-container {
+        background: white;
+        max-width: 500px;
+        width: 100%;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    }
+
+    .home-btn {
+        display: inline-block;
+        background: #4CAF50;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        transition: background-color 0.3s;
+    }
+
+    .home-btn:hover {
+        background: #45a049;
+        color: white;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px 15px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        background: white;
+        transition: border-color 0.3s;
+    }
+
+    .book-btn {
+        display: inline-block;
+        width: auto;
+        padding: 12px 30px;
+        background: black;
+        color: white;
+        border: none;
+        border-radius: 0;
+        font-weight: bold;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .error-message {
+        color: #dc3545;
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+        padding: 10px;
+        margin-bottom: 20px;
+        border-radius: 4px;
+    }
+
+    @media (max-width: 576px) {
+        .booking-container {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="booking-section">
+    <div class="booking-container">
+        <a href="/" class="home-btn">🏠 Home</a>
+
+        {% if error %}
+        <div class="error-message">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label>Service Name</label>
+                <select name="service" class="form-control" required>
+                    <option value="">Select Service</option>
+                    <option value="veterinary_checkup">Veterinary Checkup - ₹500</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Adult</label>
+                <select name="adult" class="form-control" required>
+                    <option value="">Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Kitten/Puppy</label>
+                <select name="kitten_puppy" class="form-control" required>
+                    <option value="">Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" name="date" class="form-control" required min="{% now 'Y-m-d' %}">
+            </div>
+            <div class="form-group">
+                <label>Time</label>
+                <input type="time" name="time" class="form-control" required min="09:00" max="18:00">
+                <small class="text-muted">Time must be between 09:00 and 18:00</small>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select name="category" class="form-control" required>
+                    <option value="">Select Category</option>
+                    <option value="Cat">Cat</option>
+                    <option value="Dog">Dog</option>
+                </select>
+            </div>
+
+            <button type="submit" class="book-btn">BOOK APPOINTMENT</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

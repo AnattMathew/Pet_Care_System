@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">My Appointments</h2>
+    
+    {% if appointments %}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Category</th>
+                    <th>Days</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment.serName }}</td>
+                    <td>{{ appointment.serDate }}</td>
+                    <td>{{ appointment.serTime }}</td>
+                    <td>{{ appointment.cat }}</td>
+                    <td>{{ appointment.num }}</td>
+                    <td>
+                        <span class="badge {% if appointment.status == 'Confirmed' %}bg-success{% elif appointment.status == 'Pending' %}bg-warning{% else %}bg-danger{% endif %}">
+                            {{ appointment.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge {% if appointment.payment_status == 'completed' %}bg-success{% elif appointment.payment_status == 'pending' %}bg-warning{% else %}bg-danger{% endif %}">
+                            {{ appointment.payment_status }}
+                        </span>
+                        {% if appointment.payment_status == 'Not Paid' %}
+                        <a href="{% url 'initiate_payment' appointment_id=appointment.id %}" class="btn btn-sm btn-primary ms-2">
+                            Pay Now
+                        </a>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'delete_appointment' appointment.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this appointment?');">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        You don't have any appointments yet.
+        <a href="{% url 'book_service' %}" class="alert-link">Book a service now</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %} 

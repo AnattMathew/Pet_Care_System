@@ -1,0 +1,81 @@
+@media (max-width: 1120px) {
+  .service_container .box {
+    width: calc(50% - 30px);
+  }
+}
+
+@media (max-width: 992px) {
+  .custom_nav-container {
+    padding: 15px 0;
+  }
+  
+  .info_section .row > div {
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .heading_container h2 {
+    font-size: 36px;
+  }
+
+  .service_container .box {
+    width: calc(100% - 30px);
+    max-width: 400px;
+  }
+
+  .info_section {
+    padding: 40px 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .heading_container h2 {
+    font-size: 28px;
+  }
+
+  .service_container .box .visible_heading {
+    font-size: 18px;
+  }
+
+  .service_container .box img {
+    height: 200px;
+  }
+}
+
+/* Overlay Menu Styles */
+.overlay {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.95);
+  overflow-x: hidden;
+  transition: 0.5s;
+}
+
+.overlay-content {
+  position: relative;
+  top: 25%;
+  width: 100%;
+  text-align: center;
+}
+
+.overlay a {
+  padding: 15px;
+  text-decoration: none;
+  font-size: 24px;
+  color: #ffffff;
+  display: block;
+  transition: 0.3s;
+}
+
+.overlay a:hover {
+  color: #f8f9fa;
+}
+
+.menu_width {
+  width: 100%;
+} 

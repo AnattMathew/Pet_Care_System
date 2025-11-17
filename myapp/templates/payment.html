@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment - The Pet Lounge{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Complete Your Payment</h4>
+                </div>
+                <div class="card-body">
+                    <div class="order-summary mb-4">
+                        <h5>Order Summary</h5>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <tr>
+                                    <td>Service:</td>
+                                    <td>{{ appointment.serName }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Appointment Date:</td>
+                                    <td>{{ appointment.serDate }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Number of Days:</td>
+                                    <td>{{ appointment.num }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Amount:</td>
+                                    <td>₹{{ amount|floatformat:2 }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="payment-button text-center">
+                        <button id="pay-btn" class="btn btn-primary btn-lg">
+                            Pay Now ₹{{ amount|floatformat:2 }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+var options = {
+    "key": "{{ razorpay_key_id }}",
+    "amount": "{{ amount_in_paise }}",
+    "currency": "INR",
+    "name": "The Pet Lounge",
+    "description": "Payment for {{ appointment.serName }}",
+    "order_id": "{{ order_id }}",
+    "handler": function (response) {
+        var form = document.createElement('form');
+        form.method = 'POST';
+        form.action = "{{ callback_url }}";
+
+        var csrf = document.createElement('input');
+        csrf.type = 'hidden';
+        csrf.name = 'csrfmiddlewaretoken';
+        csrf.value = '{{ csrf_token }}';
+        form.appendChild(csrf);
+
+        var fields = {
+            'razorpay_payment_id': response.razorpay_payment_id,
+            'razorpay_order_id': response.razorpay_order_id,
+            'razorpay_signature': response.razorpay_signature
+        };
+
+        for (var key in fields) {
+            var input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = key;
+            input.value = fields[key];
+            form.appendChild(input);
+        }
+
+        document.body.appendChild(form);
+        form.submit();
+    },
+    "prefill": {
+        "name": "{{ appointment.name }}",
+        "email": "{{ appointment.email }}",
+        "contact": "{{ appointment.phone }}"
+    },
+    "theme": {
+        "color": "#007bff"
+    }
+};
+
+var rzp1 = new Razorpay(options);
+document.getElementById('pay-btn').onclick = function(e) {
+    rzp1.open();
+    e.preventDefault();
+}
+</script>
+{% endblock %} 

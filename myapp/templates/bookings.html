@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Applications</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('http://127.0.0.1:8000/static/hback/img/about-1.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Your Appointments</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Service Name</th>
+                <th>Pet</th>
+                <th>Service Date</th>
+                <th>Service Time</th>
+                <th>No. of days</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in bk %}
+            <tr>
+                <td>{{i.name}}</td>
+                <td>{{i.serName}}</td>
+                <td>{{i.cat}}</td>
+                <td>{{i.serDate}}</td>
+                <td>{{i.serTime}}</td>
+                <td>{{i.num}}</td>
+                <td>{{i.status}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

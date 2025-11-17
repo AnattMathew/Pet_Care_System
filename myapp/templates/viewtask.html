@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Tasks</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('http://127.0.0.1:8000/static/hback/img/about-1.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+        }
+        .error-message {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .no-tasks {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .status-pending {
+            color: #ff9800;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 4px;
+            background-color: #fff3e0;
+        }
+        .status-approved {
+            color: #4caf50;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 4px;
+            background-color: #e8f5e9;
+        }
+        .status-rejected {
+            color: #f44336;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 4px;
+            background-color: #ffebee;
+        }
+        .status-completed {
+            color: #2196f3;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 4px;
+            background-color: #e3f2fd;
+        }
+        .action-button {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .action-button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Your Tasks</h1>
+    
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                {% if forloop.first %}
+                    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    {% endif %}
+    
+    {% if error %}
+    <div class="error-message">
+        {{ error }}
+    </div>
+    {% endif %}
+    
+    {% if not details %}
+    <div class="no-tasks">
+        No tasks assigned yet.
+    </div>
+    {% else %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Service Name</th>
+                <th>Pet</th>
+                <th>Service Date</th>
+                <th>Service Time</th>
+                <th>No. of days</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in details %}
+            <tr>
+                <td>{{i.app.name}}</td>
+                <td>{{i.app.serName}}</td>
+                <td>{{i.app.cat}}</td>
+                <td>{{i.app.serDate}}</td>
+                <td>{{i.app.serTime}}</td>
+                <td>{{i.app.num}}</td>
+                <td>
+                    {% if i.app.status == 'Pending' %}
+                        <span class="status-pending">Pending Approval</span>
+                    {% elif i.app.status == 'Approved' %}
+                        <span class="status-approved">Approved</span>
+                    {% elif i.app.status == 'Rejected' %}
+                        <span class="status-rejected">Rejected</span>
+                    {% elif i.app.status == 'Completed' %}
+                        <span class="status-completed">Completed</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if i.app.status == 'Approved' %}
+                        {% now "Y-m-d H:i:s" as current_time %}
+                        {% with scheduled_datetime=i.app.serDate|stringformat:"s"|add:" "|add:i.app.serTime|stringformat:"s" %}
+                            {% if scheduled_datetime <= current_time %}
+                                <a href="{% url 'task_complete' id=i.app.id %}" class="action-button">Mark as Completed</a>
+                            {% else %}
+                                <span class="status-approved">Not yet time</span>
+                            {% endif %}
+                        {% endwith %}
+                    {% elif i.app.status == 'Completed' %}
+                        <span class="status-completed">✓ Done</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+
+</body>
+</html>

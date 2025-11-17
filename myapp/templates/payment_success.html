@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment Successful - The Pet Lounge{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <div class="success-icon mb-4">
+                        <i class="fas fa-check-circle text-success" style="font-size: 64px;"></i>
+                    </div>
+                    <h2 class="mb-4">Payment Successful!</h2>
+                    <p class="lead mb-4">Thank you for your payment. Your appointment has been confirmed.</p>
+                    
+                    <div class="payment-details mb-4">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <tr>
+                                    <td>Payment ID:</td>
+                                    <td>{{ payment_id }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Amount Paid:</td>
+                                    <td>₹{{ amount|floatformat:2 }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <a href="{% url 'home' %}" class="btn btn-primary">Return to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

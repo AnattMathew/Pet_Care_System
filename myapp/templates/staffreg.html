@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>RegistrationForm_v10 by Colorlib</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+		<!-- LINEARICONS -->
+		<link rel="stylesheet" href="{% static 'staffreg/fonts/linearicons/style.css' %}">
+		
+		<!-- STYLE CSS -->
+		<link rel="stylesheet" href="{% static 'staffreg/css/style.css' %}">
+	</head>
+
+	<body>
+
+		<div class="wrapper">
+			<div class="inner">
+
+				<form method="POST" action="" enctype="multipart/form-data" onsubmit="return validateStaffForm()">
+					{% csrf_token %}
+					<h3>New Account?</h3>
+					{% if error %}
+					<div style="color: red; text-align: center; margin-bottom: 15px;">
+						{{ error }}
+					</div>
+					{% endif %}
+					<div class="form-holder">
+						<span class="lnr lnr-user"></span>
+						<input type="text" class="form-control" name="staffName" id="staffName" placeholder="Username" required>
+					</div>
+					<div class="form-holder">
+						<span class="lnr lnr-phone-handset"></span>
+						<input type="text" class="form-control" name="staffPhone" id="staffPhone" placeholder="Phone Number" required>
+					</div>
+					<div class="form-holder">
+						<span class="lnr lnr-envelope"></span>
+						<input type="email" class="form-control" name="staffEmail" id="staffEmail" placeholder="Mail" required>
+					</div>
+					<div class="form-holder">
+						<span class="lnr lnr-lock"></span>
+						<input type="password" class="form-control" name="spwd" id="spwd" placeholder="Password" required>
+					</div>
+					<div>
+						<input type="file" id="userImage" name="userImage" accept="image/*" required>
+					</div>
+
+					<button type="submit">
+						<span>Register</span>
+					</button>
+					<center><p>Already a user <a href="slog">Login</a></p></center>
+				</form>
+				<img src="{% static 'staffreg/images/husky.png' %}" alt="" class="image-2">
+			</div>
+			
+		</div>
+		
+		<script src="{% static 'staffreg/js/jquery-3.3.1.min.js' %}"></script>
+		<script src="{% static 'staffreg/js/main.js' %}"></script>
+		<script>
+		function validateStaffForm() {
+			let isValid = true;
+			
+			// Username validation
+			const username = document.getElementById('staffName').value;
+			if (username.length < 3) {
+				alert('Username must be at least 3 characters long');
+				isValid = false;
+			}
+			if (!/^[a-zA-Z\s]+$/.test(username)) {
+				alert('Username should only contain letters and spaces');
+				isValid = false;
+			}
+			
+			// Phone validation
+			const phone = document.getElementById('staffPhone').value;
+			if (!/^\d{10}$/.test(phone)) {
+				alert('Phone number must be 10 digits');
+				isValid = false;
+			}
+			
+			// Email validation
+			const email = document.getElementById('staffEmail').value;
+			if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+				alert('Please enter a valid email address');
+				isValid = false;
+			}
+			
+			// Password validation
+			const password = document.getElementById('spwd').value;
+			if (password.length < 6) {
+				alert('Password must be at least 6 characters long');
+				isValid = false;
+			}
+			if (!/(?=.*\d)(?=.*[a-z])(?=.*[A-Z])/.test(password)) {
+				alert('Password must contain at least one uppercase letter, one lowercase letter, and one number');
+				isValid = false;
+			}
+			
+			// Image validation
+			const image = document.getElementById('userImage').value;
+			if (!image) {
+				alert('Please select a profile image');
+				isValid = false;
+			}
+			
+			return isValid;
+		}
+		</script>
+	</body><!-- This templates was made by Colorlib (https://colorlib.com) -->
+</html>

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Invoice</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-sm-6">
+                            <h6 class="mb-3">From:</h6>
+                            <div>PetCare Services</div>
+                            <div>123 Pet Street</div>
+                            <div>Email: info@petcare.com</div>
+                            <div>Phone: +1 234 567 890</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <h6 class="mb-3">To:</h6>
+                            <div>{{ payment.appointment.name }}</div>
+                            <div>Email: {{ payment.appointment.email }}</div>
+                            <div>Phone: {{ payment.appointment.phone }}</div>
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-sm-6">
+                            <h6 class="mb-3">Invoice Details:</h6>
+                            <div>Invoice Number: {{ payment.payment_id }}</div>
+                            <div>Date: {{ payment.created_at|date:"F d, Y" }}</div>
+                            <div>Status: {{ payment.status|title }}</div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>{{ payment.appointment.serName }}</td>
+                                    <td>{{ payment.appointment.cat }}</td>
+                                    <td>{{ payment.appointment.serDate }}</td>
+                                    <td>{{ payment.appointment.serTime }}</td>
+                                    <td>${{ payment.amount }}</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="4" class="text-end"><strong>Total Amount:</strong></td>
+                                    <td><strong>${{ payment.amount }}</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="alert alert-info">
+                                <strong>Payment Status:</strong> {{ payment.status|title }}
+                                {% if payment.order_id %}
+                                <br><strong>Order ID:</strong> {{ payment.order_id }}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-12 text-center">
+                            <button class="btn btn-primary" onclick="window.print()">Print Invoice</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

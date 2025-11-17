@@ -1,0 +1,100 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'admineditservice/fonts/icomoon/style.css' %}">
+
+    <link rel="stylesheet" href="{% static 'admineditservice/css/owl.carousel.min.css' %}">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'admineditservice/css/bootstrap.min.css' %}">
+    
+    <!-- Style -->
+    <link rel="stylesheet" href="{% static 'admineditservice/css/style.css' %}">
+
+    <title>Manage Services - PetCare Admin</title>
+  </head>
+  <body>
+  
+
+  <div class="content">
+    
+    <div class="container">
+      <h2 class="mb-5">Manage Services</h2>
+      <div class="mb-3">
+        <a href="/admins/" class="btn btn-secondary">Back to Dashboard</a>
+        <a href="/admins/add-service/" class="btn btn-primary">Add New Service</a>
+      </div>
+
+      <div class="table-responsive">
+
+        <table class="table custom-table">
+          <thead>
+            <tr>
+              <th scope="col">
+                <label class="control control--checkbox">
+                  <input type="checkbox" class="js-check-all"/>
+                  <div class="control__indicator"></div>
+                </label>
+              </th>
+
+              <th scope="col">Service Name</th>
+              <th scope="col">Price</th>
+              <th scope="col">Category</th>
+              <th scope="col">Details</th>
+              <th scope="col" colspan="2">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for j in crec %}
+            <tr>
+              <th scope="row">
+                <label class="control control--checkbox">
+                  <input type="checkbox"/>
+                  <div class="control__indicator"></div>
+                </label>
+              </th>
+              <td>{{j.serName}}</td>
+              <td>₹{{j.serPrice}}</td>
+              <td>{{j.serCat}}</td>
+              <td>{{j.serDetails}}</td>
+              <td>
+                <a href="/admins/edit-service/{{j.id}}/" class="btn btn-sm btn-warning">Edit</a>
+              </td>
+              <td>
+                <a href="/admins/delete-service/{{j.id}}/" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this service?')">Delete</a>
+              </td>
+            </tr>
+          {% endfor %}
+
+
+
+            
+          </tbody>
+        </table>
+      </div>
+
+      {% if not crec %}
+      <div class="alert alert-info mt-3">
+        No services found. Click "Add New Service" to create one.
+      </div>
+      {% endif %}
+
+
+    </div>
+
+  </div>
+    
+    
+
+    <script src="{% static 'admineditservice/js/jquery-3.3.1.min.js' %}"></script>
+    <script src="{% static 'admineditservice/js/popper.min.js' %}"></script>
+    <script src="{% static 'admineditservice/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'admineditservice/js/main.js' %}"></script>
+  </body>
+</html>

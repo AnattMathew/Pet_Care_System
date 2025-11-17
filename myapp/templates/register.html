@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register - Pet Care{% endblock %}
+
+{% block content %}
+<style>
+    .form-v6 {
+        background: #fff;
+        font-family: 'Nunito', sans-serif;
+    }
+    .page-content {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    .form-v6-content {
+        background: #fff;
+        width: 1000px;
+        border-radius: 8px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        display: flex;
+    }
+    .form-left {
+        width: 50%;
+        background: #fff;
+        border-top-left-radius: 8px;
+        border-bottom-left-radius: 8px;
+        overflow: hidden;
+    }
+    .form-left img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .form-detail {
+        width: 50%;
+        padding: 30px 40px;
+    }
+    .form-detail h2 {
+        color: #333;
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+    .form-row {
+        margin-bottom: 20px;
+    }
+    .input-text {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #e5e5e5;
+        border-radius: 4px;
+        font-size: 16px;
+    }
+    .register {
+        background: #4CAF50;
+        color: #fff;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        width: 100%;
+    }
+    .register:hover {
+        background: #45a049;
+    }
+    .error {
+        color: red;
+        font-size: 14px;
+        margin-top: 5px;
+        display: none;
+    }
+</style>
+
+<div class="page-content">
+    <div class="form-v6-content">
+        <div class="form-left">
+            <img src="{% static 'regsiter/images/Dogs33.jpg' %}" alt="form">
+        </div>
+        <form class="form-detail" action="{% url 'register' %}" method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
+            {% csrf_token %}
+            <h2>Register Form</h2>
+            {% if error %}
+            <div class="form-row">
+                <div style="color: red; margin-bottom: 15px; text-align: center;">
+                    {{ error }}
+                </div>
+            </div>
+            {% endif %}
+            <div class="form-row">
+                <input type="text" name="fname" id="full-name" class="input-text" placeholder="Your Name" required>
+            </div>
+            <div class="form-row">
+                <input type="text" name="email" id="your-email" class="input-text" placeholder="Email Address" required pattern="[^@]+@[^@]+.[a-zA-Z]{2,6}">
+                <span class="error" id="email-error">Please enter a valid email address</span>
+            </div>
+            <div class="form-row">
+                <input type="text" name="address" id="address" class="input-text" placeholder="Address" required>
+            </div>
+            <div class="form-row">
+                <input type="text" name="phone" id="phone" class="input-text" placeholder="Phone Number" required pattern="[0-9]{10,15}">
+                <span class="error" id="phone-error">Please enter a valid phone number</span>
+            </div>
+            <div class="form-row">
+                <input type="password" name="password" id="password" class="input-text" placeholder="Password" required>
+                <span class="error" id="password-error">Password must be at least 6 characters long</span>
+            </div>
+            <div class="form-row">
+                <input type="password" name="confirm_password" id="confirm-password" class="input-text" placeholder="Confirm Password" required>
+                <span class="error" id="confirm-error">Passwords do not match</span>
+            </div>
+            <div class="form-row-last">
+                <input type="submit" name="register" class="register" value="Register">
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function validateForm() {
+    var password = document.getElementById("password").value;
+    var confirmPassword = document.getElementById("confirm-password").value;
+    var email = document.getElementById("your-email").value;
+    var phone = document.getElementById("phone").value;
+    var isValid = true;
+
+    // Reset error messages
+    document.getElementById("email-error").style.display = "none";
+    document.getElementById("password-error").style.display = "none";
+    document.getElementById("confirm-error").style.display = "none";
+    document.getElementById("phone-error").style.display = "none";
+
+    // Validate email
+    if (!email.match(/^[^@]+@[^@]+\.[a-zA-Z]{2,6}$/)) {
+        document.getElementById("email-error").style.display = "block";
+        isValid = false;
+    }
+
+    // Validate password length
+    if (password.length < 6) {
+        document.getElementById("password-error").style.display = "block";
+        isValid = false;
+    }
+
+    // Validate password match
+    if (password !== confirmPassword) {
+        document.getElementById("confirm-error").style.display = "block";
+        isValid = false;
+    }
+
+    // Validate phone number
+    if (!phone.match(/^[0-9]{10,15}$/)) {
+        document.getElementById("phone-error").style.display = "block";
+        isValid = false;
+    }
+
+    return isValid;
+}
+</script>
+{% endblock %}
